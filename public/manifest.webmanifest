@@ -1,0 +1,28 @@
+{
+  "name": "Buen Sabor — Menú Digital",
+  "short_name": "Buen Sabor",
+  "description": "Menú digital navideño de Buen Sabor Restaurante. Pide por WhatsApp.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0B0E",
+  "theme_color": "#0B0B0E",
+  "lang": "es-DO",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["food", "lifestyle"],
+  "screenshots": [
+    {
+      "src": "/og.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "label": "Menú digital navideño Buen Sabor"
+    }
+  ]
+}

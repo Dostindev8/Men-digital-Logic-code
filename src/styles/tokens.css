@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta derivada del logo + mockups + acentos navideños */
+  --color-ink-950: #0b0b0e;
+  --color-ink-900: #121218;
+  --color-ink-800: #1b1b24;
+  --color-ink-700: #2a2a36;
+  --color-ink-600: #3a3a48;
+
+  --color-navy-900: #0b1530;
+  --color-navy-800: #122040;
+
+  --color-gold-300: #ffe08a;
+  --color-gold-400: #ffd23f;
+  --color-gold-500: #f5a800;
+  --color-gold-700: #b7790a;
+
+  --color-cream-50: #fbf7ef;
+  --color-cream-100: #f6f0e4;
+  --color-cream-200: #f1e8d6;
+
+  --color-pine-700: #0f4d3a;
+  --color-pine-500: #1e7a5a;
+  --color-pine: #0f4d3a;
+  --color-pine-light: #1e7a5a;
+
+  --color-berry-600: #b3122a;
+  --color-berry-500: #d4283f;
+  --color-berry: #b3122a;
+  --color-berry-light: #d4283f;
+
+  --color-snow: #ffffff;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-script: "Kaushan Script", cursive;
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-btn: 9999px;
+  --radius-sheet: 1.5rem;
+  --radius-pill: 9999px;
+  --radius-image: 1.125rem;
+
+  --shadow-gold: 0 8px 24px rgba(245, 168, 0, 0.35);
+  --shadow-gold-sm: 0 4px 12px rgba(245, 168, 0, 0.25);
+  --shadow-card: 0 4px 32px rgba(0, 0, 0, 0.55);
+  --shadow-sheet: 0 -8px 48px rgba(0, 0, 0, 0.6);
+}

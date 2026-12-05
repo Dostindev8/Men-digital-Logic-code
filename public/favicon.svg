@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Navy background circle -->
+  <circle cx="24" cy="24" r="24" fill="#0D1B2A"/>
+
+  <!-- Chef hat brim -->
+  <ellipse cx="24" cy="30" rx="11" ry="4" fill="#D4A843" opacity="0.9"/>
+
+  <!-- Hat body -->
+  <rect x="13" y="18" width="22" height="13" rx="2" fill="#D4A843" opacity="0.9"/>
+
+  <!-- Hat top (puff) -->
+  <ellipse cx="24" cy="18" rx="11" ry="7" fill="#FDFBF4"/>
+
+  <!-- Center puff highlight -->
+  <ellipse cx="24" cy="16" rx="6" ry="6" fill="white"/>
+
+  <!-- Star accent -->
+  <circle cx="36" cy="13" r="4" fill="#D4A843"/>
+  <text x="36" y="17" text-anchor="middle" font-size="6" fill="#0D1B2A" font-family="serif" font-weight="bold">★</text>
+</svg>

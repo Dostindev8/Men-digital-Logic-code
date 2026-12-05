@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Demo site — not for indexing in production
+# Disallow: /
+
+Sitemap: /sitemap.xml
