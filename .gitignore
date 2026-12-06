@@ -18,3 +18,4 @@ e2e/screenshots/*.png
 *.log
 .npm
 .turbo
+.vercel
