@@ -20,7 +20,7 @@ function QrContent({ url, mesa, onClose }: QrModalProps) {
       width: 280,
       margin: 2,
       color: { dark: "#0B0B0E", light: "#FDFBF4" },
-      errorCorrectionLevel: "M",
+      errorCorrectionLevel: "Q",
     })
       .then((result) => {
         if (!cancelled) setDataUrl(result);

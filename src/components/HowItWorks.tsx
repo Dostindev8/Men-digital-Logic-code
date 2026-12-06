@@ -26,16 +26,16 @@ export function HowItWorks() {
   return (
     <section
       aria-labelledby="how-heading"
-      className="py-14 px-4 bg-ink-900/40"
+      className="py-14 px-0"
     >
       <div className="max-w-4xl mx-auto text-center">
         <h2
           id="how-heading"
-          className="font-display text-3xl font-bold text-cream-50 mb-2"
+          className="font-display text-3xl font-bold text-navy-900 mb-2"
         >
           ¿Cómo funciona?
         </h2>
-        <p className="text-cream-50/50 mb-10 text-sm">
+        <p className="text-ink-muted mb-10 text-sm">
           Pide en 3 pasos simples, sin apps, sin esperas.
         </p>
 
@@ -51,21 +51,21 @@ export function HowItWorks() {
             >
               {/* Step number circle */}
               <div className="relative">
-                <div className="w-16 h-16 rounded-full bg-gold-700/20 border border-gold-700/40 flex items-center justify-center text-3xl">
+                <div className="w-16 h-16 rounded-full bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-3xl">
                   {step.emoji}
                 </div>
                 <span
-                  className="absolute -top-1 -right-1 w-5 h-5 bg-gold-400 text-ink-950 text-xs font-bold rounded-full flex items-center justify-center"
+                  className="absolute -top-1 -right-1 w-5 h-5 bg-gold-500 text-navy-900 text-xs font-bold rounded-full flex items-center justify-center"
                   aria-hidden="true"
                 >
                   {i + 1}
                 </span>
               </div>
 
-              <h3 className="font-display text-xl font-bold text-cream-50">
+              <h3 className="font-display text-xl font-bold text-navy-900">
                 {step.title}
               </h3>
-              <p className="text-cream-50/60 text-sm max-w-[200px]">
+              <p className="text-ink-muted text-sm max-w-[200px]">
                 {step.description}
               </p>
             </motion.div>

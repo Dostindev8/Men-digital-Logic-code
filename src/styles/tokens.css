@@ -1,49 +1,70 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta derivada del logo + mockups + acentos navideños */
-  --color-ink-950: #0b0b0e;
-  --color-ink-900: #121218;
-  --color-ink-800: #1b1b24;
-  --color-ink-700: #2a2a36;
-  --color-ink-600: #3a3a48;
+  /* Design tokens — Buen Sabor (refs mockup light) */
+  --color-navy-950: #071428;
+  --color-navy-900: #0b1f4b;
+  --color-navy-800: #122a5c;
+  --color-navy-700: #1a3a72;
 
-  --color-navy-900: #0b1530;
-  --color-navy-800: #122040;
-
-  --color-gold-300: #ffe08a;
-  --color-gold-400: #ffd23f;
-  --color-gold-500: #f5a800;
+  --color-gold-300: #ffd666;
+  --color-gold-400: #ffc629;
+  --color-gold-500: #f5b700;
+  --color-gold-600: #d9a000;
   --color-gold-700: #b7790a;
 
-  --color-cream-50: #fbf7ef;
-  --color-cream-100: #f6f0e4;
-  --color-cream-200: #f1e8d6;
+  --color-surface: #f7f8fc;
+  --color-surface-elevated: #ffffff;
+  --color-ink: #1a2340;
+  --color-ink-muted: #6b7390;
+  --color-ink-faint: #9aa3b8;
 
-  --color-pine-700: #0f4d3a;
-  --color-pine-500: #1e7a5a;
-  --color-pine: #0f4d3a;
-  --color-pine-light: #1e7a5a;
+  --color-pine-700: #2e7d32;
+  --color-pine-500: #43a047;
+  --color-pine: #2e7d32;
 
-  --color-berry-600: #b3122a;
-  --color-berry-500: #d4283f;
-  --color-berry: #b3122a;
-  --color-berry-light: #d4283f;
+  --color-berry-600: #c62828;
+  --color-berry-500: #e53935;
+  --color-berry: #c62828;
 
+  /* Compat aliases (existing class names) */
+  --color-ink-950: #0b1f4b;
+  --color-ink-900: #122a5c;
+  --color-ink-800: #1a3a72;
+  --color-ink-700: #243f78;
+  --color-ink-600: #3a5270;
+  --color-cream-50: #ffffff;
+  --color-cream-100: #f7f8fc;
+  --color-cream-200: #eef0f6;
   --color-snow: #ffffff;
+  --color-navy-900-legacy: #0b1f4b;
 
   --font-display: "Playfair Display", Georgia, serif;
-  --font-script: "Kaushan Script", cursive;
+  --font-script: "Playfair Display", Georgia, serif;
   --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
 
+  --radius-12: 0.75rem;
+  --radius-20: 1.25rem;
+  --radius-28: 1.75rem;
   --radius-card: 1.25rem;
   --radius-btn: 9999px;
   --radius-sheet: 1.5rem;
   --radius-pill: 9999px;
   --radius-image: 1.125rem;
 
-  --shadow-gold: 0 8px 24px rgba(245, 168, 0, 0.35);
-  --shadow-gold-sm: 0 4px 12px rgba(245, 168, 0, 0.25);
-  --shadow-card: 0 4px 32px rgba(0, 0, 0, 0.55);
-  --shadow-sheet: 0 -8px 48px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 4px 16px rgba(11, 31, 75, 0.08);
+  --shadow-md: 0 10px 32px rgba(11, 31, 75, 0.12);
+  --shadow-gold: 0 8px 24px rgba(245, 183, 0, 0.35);
+  --shadow-gold-sm: 0 4px 12px rgba(245, 183, 0, 0.25);
+  --shadow-card: 0 8px 28px rgba(11, 31, 75, 0.1);
+  --shadow-sheet: 0 -8px 40px rgba(11, 31, 75, 0.16);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
 }

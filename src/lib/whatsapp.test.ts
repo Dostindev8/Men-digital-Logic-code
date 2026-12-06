@@ -69,6 +69,6 @@ describe("whatsapp", () => {
       number: WHATSAPP_NUMBER,
     });
     expect(url).toContain("%");
-    expect(decodeURIComponent(url.split("text=")[1] ?? "")).toContain("🎄");
+    expect(decodeURIComponent(url.split("text=")[1] ?? "")).toContain("Buen Sabor");
   });
 });

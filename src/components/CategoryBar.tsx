@@ -1,7 +1,10 @@
 import { useCallback, useRef } from "react";
-import { LayoutGroup, motion } from "motion/react";
 
-import { CATEGORY_LABELS, CATEGORY_ORDER } from "../data/menu";
+import {
+  CATEGORY_ICONS,
+  CATEGORY_LABELS,
+  CATEGORY_ORDER,
+} from "../data/menu";
 import type { Category } from "../data/menu";
 import { cn } from "../lib/cn";
 
@@ -15,49 +18,43 @@ export function CategoryBar({ activeCategory }: CategoryBarProps) {
   const scrollTo = useCallback((categoryId: string): void => {
     const el = document.getElementById(categoryId);
     if (!el) return;
-    const offset = 120; // header + this bar height
+    const offset = 130;
     const y = el.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: y, behavior: "smooth" });
   }, []);
 
   return (
     <nav
+      id="menu"
       aria-label="Categorías del menú"
-      className="sticky top-16 z-30 w-full bg-ink-950/95 backdrop-blur-md border-b border-ink-700/50"
+      className="sticky top-16 z-30 w-full bg-surface/95 backdrop-blur-md border-b border-cream-200"
     >
       <div
         ref={scrollRef}
-        className="max-w-6xl mx-auto flex overflow-x-auto scrollbar-thin gap-0 px-2 scroll-smooth"
+        className="max-w-6xl mx-auto flex overflow-x-auto scrollbar-thin gap-2 px-4 py-3 scroll-smooth"
         role="list"
       >
-        <LayoutGroup>
-          {CATEGORY_ORDER.map((cat: Category) => {
-            const isActive = activeCategory === cat;
-            return (
-              <div key={cat} role="listitem" className="shrink-0">
-                <button
-                  type="button"
-                  onClick={() => scrollTo(cat)}
-                  aria-current={isActive ? "true" : undefined}
-                  className={cn(
-                    "relative px-4 py-3.5 text-sm font-medium transition-colors whitespace-nowrap min-h-11 flex items-center",
-                    isActive ? "text-gold-400" : "text-cream-50/60 hover:text-cream-50/90",
-                  )}
-                >
-                  {CATEGORY_LABELS[cat]}
-                  {isActive && (
-                    <motion.div
-                      layoutId="category-underline"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold-400"
-                      style={{ borderRadius: 2 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                </button>
-              </div>
-            );
-          })}
-        </LayoutGroup>
+        {CATEGORY_ORDER.map((cat: Category) => {
+          const isActive = activeCategory === cat;
+          return (
+            <div key={cat} role="listitem" className="shrink-0">
+              <button
+                type="button"
+                onClick={() => scrollTo(cat)}
+                aria-current={isActive ? "true" : undefined}
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium whitespace-nowrap min-h-11 border transition-colors",
+                  isActive
+                    ? "bg-navy-900 text-white border-navy-900 shadow-[var(--shadow-sm)]"
+                    : "bg-white text-ink-muted border-cream-200 hover:border-navy-900/30 hover:text-navy-900",
+                )}
+              >
+                <span aria-hidden="true">{CATEGORY_ICONS[cat]}</span>
+                {CATEGORY_LABELS[cat]}
+              </button>
+            </div>
+          );
+        })}
       </div>
     </nav>
   );

@@ -32,4 +32,27 @@ describe("menu.ts", () => {
       expect(item?.price).toBe(price);
     }
   });
+
+  it("especiales navideños del brief con precios correctos", () => {
+    const expected: Record<string, number> = {
+      "pernil-horno": 480,
+      "pastel-hoja": 180,
+      "moro-guandules": 150,
+      "ensalada-rusa": 140,
+      "arroz-pollo": 120,
+      "ponche-crema": 130,
+    };
+    for (const [id, price] of Object.entries(expected)) {
+      const item = MENU_ITEMS.find((i) => i.id === id);
+      expect(item?.price).toBe(price);
+      expect(item?.category).toBe("especiales-navidenos");
+    }
+  });
+
+  it("no reutiliza la misma imagen entre especiales distintos (salvo placeholder de marca)", () => {
+    const specials = MENU_ITEMS.filter((i) => i.category === "especiales-navidenos");
+    const images = specials.map((i) => i.image).filter(Boolean) as string[];
+    const nonPlaceholder = images.filter((src) => !src.includes("dish-placeholder"));
+    expect(new Set(nonPlaceholder).size).toBe(nonPlaceholder.length);
+  });
 });

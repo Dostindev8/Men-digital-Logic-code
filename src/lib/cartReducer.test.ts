@@ -26,12 +26,12 @@ describe("cartReducer", () => {
     expect(state.lines[0]?.quantity).toBe(2);
   });
 
-  it("limita cantidad a 1–20", () => {
+  it("limita cantidad a 1–99", () => {
     let state = cartReducer(cartInitialState, {
       type: "addItem",
-      payload: { itemId: "a", name: "A", price: 10, quantity: 25 },
+      payload: { itemId: "a", name: "A", price: 10, quantity: 150 },
     });
-    expect(state.lines[0]?.quantity).toBe(20);
+    expect(state.lines[0]?.quantity).toBe(99);
 
     state = cartReducer(state, {
       type: "setQuantity",

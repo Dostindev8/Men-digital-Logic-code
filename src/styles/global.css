@@ -23,8 +23,8 @@
   }
 
   body {
-    background-color: var(--color-ink-950);
-    color: var(--color-cream-50);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.6;
     min-height: 100dvh;
@@ -34,6 +34,22 @@
     padding-right: env(safe-area-inset-right);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+
+  .text-ink {
+    color: var(--color-ink);
+  }
+
+  .text-ink-muted {
+    color: var(--color-ink-muted);
+  }
+
+  .text-ink-faint {
+    color: var(--color-ink-faint);
   }
 
   img,
@@ -107,16 +123,12 @@
 
   /* Gold gradient button */
   .btn-gold {
-    background: linear-gradient(
-      135deg,
-      var(--color-gold-400) 0%,
-      var(--color-gold-500) 100%
-    );
-    color: var(--color-ink-950);
+    background: var(--color-gold-500);
+    color: var(--color-navy-900);
     font-weight: 700;
     border-radius: var(--radius-btn);
     box-shadow: var(--shadow-gold-sm);
-    transition: box-shadow 0.2s, transform 0.1s;
+    transition: box-shadow 0.2s, transform 0.1s, background 0.15s;
     min-height: 44px;
     padding: 0 1.25rem;
     display: inline-flex;
@@ -127,6 +139,7 @@
   }
 
   .btn-gold:hover {
+    background: var(--color-gold-400);
     box-shadow: var(--shadow-gold);
   }
 

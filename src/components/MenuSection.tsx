@@ -1,5 +1,5 @@
 import type { Category, MenuItem } from "../data/menu";
-import { CATEGORY_LABELS } from "../data/menu";
+import { CATEGORY_ICONS, CATEGORY_LABELS } from "../data/menu";
 import { MenuCard } from "./MenuCard";
 
 interface MenuSectionProps {
@@ -17,23 +17,24 @@ export function MenuSection({ category, items, onOpenDetail }: MenuSectionProps)
       aria-labelledby={`heading-${category}`}
       className="scroll-mt-32"
     >
-      <h2
-        id={`heading-${category}`}
-        className="font-display text-2xl font-bold text-cream-50 mb-4 flex items-center gap-2"
-      >
+      <div className="text-center mb-6 space-y-1">
+        <p className="text-2xl" aria-hidden="true">
+          {CATEGORY_ICONS[category]}
+        </p>
+        <h2
+          id={`heading-${category}`}
+          className="font-display text-2xl sm:text-3xl font-bold text-navy-900"
+        >
+          {CATEGORY_LABELS[category]}
+        </h2>
         {category === "especiales-navidenos" && (
-          <span aria-hidden="true">🎄</span>
+          <p className="text-ink-muted text-sm">
+            Tradición y sabor en cada bocado.
+          </p>
         )}
-        {CATEGORY_LABELS[category]}
-      </h2>
+      </div>
 
-      <div
-        className="grid gap-4
-          grid-cols-1
-          sm:grid-cols-2
-          lg:grid-cols-3
-          xl:grid-cols-4"
-      >
+      <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {items.map((item) => (
           <MenuCard key={item.id} item={item} onOpenDetail={onOpenDetail} />
         ))}

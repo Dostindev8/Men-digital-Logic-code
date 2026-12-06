@@ -1,26 +1,28 @@
-import { useCallback, useRef } from "react";
-import { motion, useMotionValue, useTransform } from "motion/react";
+import { useCallback, useRef, useState } from "react";
+import { motion, useMotionValue } from "motion/react";
 
 import type { MenuItem, Tag } from "../data/menu";
 import { cn } from "../lib/cn";
 import { formatPrice } from "../lib/format";
+import { useMediaQuery } from "../hooks/useMediaQuery";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useCart } from "../state/CartProvider";
 import { ImageWithFallback } from "./ImageWithFallback";
 
 const TAG_LABELS: Record<Tag, string> = {
   popular: "Popular",
-  navideno: "🎄 Navideño",
+  navideno: "Navideño",
   nuevo: "Nuevo",
-  picante: "🌶 Picante",
+  picante: "Picante",
   compartir: "Para compartir",
 };
 
 const TAG_STYLES: Record<Tag, string> = {
-  popular: "bg-gold-700/30 text-gold-400 border border-gold-700/40",
-  navideno: "bg-pine/20 text-green-400 border border-pine/40",
-  nuevo: "bg-berry/20 text-berry-light border border-berry/40",
-  picante: "bg-red-900/30 text-red-400 border border-red-900/40",
-  compartir: "bg-navy-900/40 text-blue-300 border border-navy-800/40",
+  popular: "bg-gold-500/15 text-gold-700 border border-gold-500/30",
+  navideno: "bg-pine/10 text-pine border border-pine/25",
+  nuevo: "bg-berry/10 text-berry border border-berry/25",
+  picante: "bg-berry/10 text-berry border border-berry/25",
+  compartir: "bg-navy-900/5 text-navy-800 border border-navy-900/10",
 };
 
 interface MenuCardProps {
@@ -31,21 +33,23 @@ interface MenuCardProps {
 export function MenuCard({ item, onOpenDetail }: MenuCardProps) {
   const { dispatch, triggerFlyingChip } = useCart();
   const addBtnRef = useRef<HTMLButtonElement>(null);
+  const [justAdded, setJustAdded] = useState(false);
+  const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
+  const reducedMotion = useReducedMotion();
 
-  // 3D tilt – only for fine pointer devices
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
-  const shadowY = useTransform(rotateX, [-8, 8], [4, -4]);
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLElement>): void => {
+      if (!finePointer || reducedMotion) return;
       const rect = e.currentTarget.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      rotateY.set(x * 6);
-      rotateX.set(-y * 6);
+      rotateY.set(x * 4);
+      rotateX.set(-y * 4);
     },
-    [rotateX, rotateY],
+    [finePointer, reducedMotion, rotateX, rotateY],
   );
 
   const handleMouseLeave = useCallback((): void => {
@@ -60,6 +64,8 @@ export function MenuCard({ item, onOpenDetail }: MenuCardProps) {
         type: "addItem",
         payload: { itemId: item.id, name: item.name, price: item.price },
       });
+      setJustAdded(true);
+      window.setTimeout(() => setJustAdded(false), 700);
 
       const rect = addBtnRef.current?.getBoundingClientRect();
       if (rect) triggerFlyingChip(rect);
@@ -72,22 +78,20 @@ export function MenuCard({ item, onOpenDetail }: MenuCardProps) {
       style={{
         rotateX,
         rotateY,
-        boxShadow: useTransform(shadowY, (v) => `0 ${v + 4}px 24px rgba(0,0,0,0.5)`),
         transformStyle: "preserve-3d",
       }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={() => onOpenDetail(item)}
       className={cn(
-        "flex gap-3 bg-ink-800/70 border border-ink-700/50 rounded-[var(--radius-card)]",
-        "overflow-hidden cursor-pointer transition-colors",
-        "hover:border-gold-700/50 active:scale-[0.99]",
-        "[@media(hover:none)]:cursor-default",
+        "flex flex-col bg-white border border-cream-200 rounded-[var(--radius-20)]",
+        "overflow-hidden cursor-pointer shadow-[var(--shadow-card)]",
+        "hover:shadow-[var(--shadow-md)] transition-shadow",
+        "active:scale-[0.99]",
       )}
       aria-label={`${item.name} — ${formatPrice(item.price)}`}
     >
-      {/* Image */}
-      <div className="relative shrink-0 w-28 h-28 sm:w-32 sm:h-32">
+      <div className="relative aspect-[4/3] bg-cream-100">
         <ImageWithFallback
           src={item.image}
           alt={item.name}
@@ -96,19 +100,17 @@ export function MenuCard({ item, onOpenDetail }: MenuCardProps) {
         />
       </div>
 
-      {/* Info */}
-      <div className="flex flex-col justify-between flex-1 p-3 min-w-0">
-        <div>
-          <h3 className="font-display font-bold text-cream-50 text-base leading-snug line-clamp-1">
+      <div className="flex flex-col flex-1 p-4 gap-3">
+        <div className="space-y-1.5 min-w-0">
+          <h3 className="font-display font-bold text-navy-900 text-base leading-snug line-clamp-1">
             {item.name}
           </h3>
-          <p className="text-cream-50/55 text-xs mt-0.5 line-clamp-2 leading-relaxed">
+          <p className="text-ink-muted text-xs line-clamp-2 leading-relaxed">
             {item.description}
           </p>
-
           {item.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1 mt-1.5">
-              {item.tags.map((tag) => (
+            <div className="flex flex-wrap gap-1 pt-0.5">
+              {item.tags.slice(0, 2).map((tag) => (
                 <span
                   key={tag}
                   className={cn(
@@ -123,8 +125,8 @@ export function MenuCard({ item, onOpenDetail }: MenuCardProps) {
           )}
         </div>
 
-        <div className="flex items-center justify-between mt-2 gap-2">
-          <span className="text-gold-400 font-bold text-base font-sans">
+        <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+          <span className="text-navy-900 font-bold text-base tabular-nums">
             {formatPrice(item.price)}
           </span>
           <button
@@ -132,9 +134,12 @@ export function MenuCard({ item, onOpenDetail }: MenuCardProps) {
             type="button"
             aria-label={`Agregar ${item.name} al carrito`}
             onClick={handleAdd}
-            className="btn-gold text-sm px-3 py-1.5 min-h-[36px] rounded-[var(--radius-btn)]"
+            className={cn(
+              "btn-gold text-sm px-3.5 py-2 min-h-11 rounded-[var(--radius-btn)]",
+              justAdded && "scale-105",
+            )}
           >
-            + Agregar
+            {justAdded ? "✓ Agregado" : "Agregar"}
           </button>
         </div>
       </div>

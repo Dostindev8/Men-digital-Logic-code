@@ -22,17 +22,17 @@ export function Specials({ onOpenDetail }: SpecialsProps) {
   return (
     <section
       aria-labelledby="specials-heading"
-      className="py-10 px-4 bg-gradient-to-b from-navy-900/40 to-transparent"
+      className="py-10 px-4"
     >
       <div className="max-w-6xl mx-auto">
         <div className="mb-6">
           <h2
             id="specials-heading"
-            className="font-display text-2xl font-bold text-cream-50"
+            className="font-display text-2xl font-bold text-navy-900"
           >
             🌟 Especiales Navideños
           </h2>
-          <p className="text-cream-50/50 text-sm mt-1">Desliza para ver todos</p>
+          <p className="text-ink-muted text-sm mt-1">Desliza para ver todos</p>
         </div>
 
         {/* Scroll-snap horizontal carousel */}
@@ -45,11 +45,11 @@ export function Specials({ onOpenDetail }: SpecialsProps) {
             <article
               key={item.id}
               role="listitem"
-              className="shrink-0 snap-start w-56 sm:w-64 bg-ink-800/70 border border-pine/30 rounded-[var(--radius-card)] overflow-hidden cursor-pointer hover:border-gold-400/50 transition-colors"
+              className="shrink-0 snap-start w-56 sm:w-64 bg-white border border-cream-200 shadow-[var(--shadow-card)] rounded-[var(--radius-20)] overflow-hidden cursor-pointer hover:shadow-[var(--shadow-md)] transition-shadow"
               onClick={() => onOpenDetail(item)}
               aria-label={`${item.name} — ${formatPrice(item.price)}`}
             >
-              <div className="w-full h-36 overflow-hidden">
+              <div className="w-full h-36 overflow-hidden bg-cream-100">
                 <ImageWithFallback
                   src={item.image}
                   alt={item.name}
@@ -58,14 +58,14 @@ export function Specials({ onOpenDetail }: SpecialsProps) {
                 />
               </div>
               <div className="p-3">
-                <h3 className="font-display font-bold text-cream-50 text-sm line-clamp-1">
+                <h3 className="font-display font-bold text-navy-900 text-sm line-clamp-1">
                   {item.name}
                 </h3>
-                <p className="text-cream-50/50 text-xs mt-0.5 line-clamp-2">
+                <p className="text-ink-muted text-xs mt-0.5 line-clamp-2">
                   {item.description}
                 </p>
                 <div className="flex items-center justify-between mt-3">
-                  <span className="text-gold-400 font-bold text-sm">
+                  <span className="text-navy-900 font-bold text-sm">
                     {formatPrice(item.price)}
                   </span>
                   <button

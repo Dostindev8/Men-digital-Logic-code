@@ -1,138 +1,173 @@
-import { motion } from "motion/react";
+import { useCallback, useRef } from "react";
+import { motion, useMotionValue, useSpring } from "motion/react";
 
-import { BUSINESS } from "../config";
+import { BRAND_LOGO, BUSINESS } from "../config";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useTheme } from "../state/ThemeProvider";
 import { HeroScene } from "./HeroScene";
-
-const FLOAT_ITEMS = [
-  { src: "/assets/food/tamales.webp", alt: "Pasteles en hoja", style: { top: "12%", left: "5%", width: 90, rotate: -8 } },
-  { src: "/assets/food/picadera.webp", alt: "Picadera criolla", style: { top: "55%", left: "2%", width: 80, rotate: 10 } },
-  { src: "/assets/food/cafe-croissant.webp", alt: "Café y croissant", style: { top: "15%", right: "4%", width: 85, rotate: 7 } },
-  { src: "/assets/food/postres-bebidas.webp", alt: "Postres y bebidas", style: { top: "60%", right: "2%", width: 78, rotate: -6 } },
-];
+import { TrustBar } from "./TrustBar";
 
 export function Hero() {
   const { christmasOn } = useTheme();
   const reducedMotion = useReducedMotion();
+  const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
+  const plateRef = useRef<HTMLDivElement>(null);
+
+  const rotX = useMotionValue(0);
+  const rotY = useMotionValue(0);
+  const springX = useSpring(rotX, { stiffness: 180, damping: 18 });
+  const springY = useSpring(rotY, { stiffness: 180, damping: 18 });
+
+  const onMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>): void => {
+      if (!finePointer || reducedMotion) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      rotY.set(x * 6);
+      rotX.set(-y * 6);
+    },
+    [finePointer, reducedMotion, rotX, rotY],
+  );
+
+  const onLeave = useCallback((): void => {
+    rotX.set(0);
+    rotY.set(0);
+  }, [rotX, rotY]);
 
   return (
     <section
+      id="inicio"
       aria-label="Bienvenida"
-      className="relative overflow-hidden min-h-[70dvh] flex flex-col items-center justify-center text-center px-4 py-20"
+      className="relative overflow-hidden bg-surface"
     >
-      {/* Background gradient */}
+      {/* Soft atmosphere */}
       <div
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 pointer-events-none"
+        aria-hidden="true"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 50%, #142030 0%, #0b0b0e 70%)",
+            "radial-gradient(ellipse 70% 50% at 70% 40%, rgba(245,183,0,0.12), transparent 60%), radial-gradient(ellipse 50% 40% at 15% 80%, rgba(46,125,50,0.08), transparent 55%)",
         }}
-        aria-hidden="true"
       />
 
-      {/* Bokeh accents */}
-      <div
-        className="bokeh bokeh-gold absolute w-96 h-96 -top-20 -left-20 z-0"
-        aria-hidden="true"
-      />
-      <div
-        className="bokeh bokeh-pine absolute w-80 h-80 bottom-0 right-0 z-0"
-        aria-hidden="true"
-      />
-      {christmasOn && (
-        <div
-          className="bokeh bokeh-berry absolute w-64 h-64 top-1/3 right-1/4 z-0"
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Three.js canvas */}
-      <div className="absolute inset-0 z-[1]" aria-hidden="true">
+      {/* Keep existing Three.js snow/scene behind (lazy WebGL) */}
+      <div className="absolute inset-0 z-[1] opacity-40 pointer-events-none" aria-hidden="true">
         <HeroScene className="w-full h-full" />
       </div>
 
-      {/* CSS fallback floating items (always rendered for accessibility, hidden when WebGL active) */}
-      {christmasOn && (
-        <div className="absolute inset-0 z-[1] pointer-events-none" aria-hidden="true">
-          {FLOAT_ITEMS.map((item, i) => (
-            <motion.img
-              key={item.alt}
-              src={item.src}
-              alt=""
-              width={item.style.width}
-              height={item.style.width}
-              loading="lazy"
+      <div className="relative z-10 max-w-6xl mx-auto px-4 pt-10 pb-8 sm:pt-14 sm:pb-12">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+          {/* Copy */}
+          <div className="text-center lg:text-left order-2 lg:order-1">
+            {christmasOn && (
+              <motion.span
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="inline-flex items-center gap-2 rounded-full bg-gold-500 text-navy-900 text-xs font-semibold px-3 py-1.5 mb-4 shadow-[var(--shadow-gold-sm)]"
+              >
+                <span aria-hidden="true">★</span> Menú Navideño Especial
+              </motion.span>
+            )}
+
+            <motion.p
+              className="text-ink-muted text-sm font-medium tracking-wide mb-2"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+            >
+              Bienvenido a
+            </motion.p>
+
+            <motion.h2
+              className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-navy-900 leading-[1.1] mb-4"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.18 }}
+            >
+              {BUSINESS.shortName}
+            </motion.h2>
+
+            <motion.p
+              className="font-display italic text-lg sm:text-xl text-ink-muted max-w-md mx-auto lg:mx-0 mb-8"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.28 }}
+            >
+              Sabor dominicano auténtico en cada plato.
+              {christmasOn && (
+                <>
+                  {" "}
+                  Esta <span className="text-berry font-semibold not-italic">Navidad</span>,
+                  celebra con nosotros.
+                </>
+              )}
+            </motion.p>
+
+            <motion.a
+              href="#menu"
+              className="btn-gold inline-flex"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.38 }}
+            >
+              <span aria-hidden="true">🍴</span>
+              Ver Menú
+              <span aria-hidden="true">›</span>
+            </motion.a>
+          </div>
+
+          {/* Plate with Christmas badge */}
+          <div className="relative order-1 lg:order-2 flex justify-center">
+            <motion.div
+              ref={plateRef}
+              className="relative w-full max-w-md aspect-square"
               style={{
-                position: "absolute",
-                width: item.style.width,
-                height: item.style.width,
-                objectFit: "cover",
-                borderRadius: "50%",
-                opacity: 0.65,
-                top: item.style.top,
-                left: "left" in item.style ? item.style.left : undefined,
-                right: "right" in item.style ? item.style.right : undefined,
-                rotate: `${item.style.rotate}deg`,
+                rotateX: springX,
+                rotateY: springY,
+                transformStyle: "preserve-3d",
+                perspective: 800,
               }}
-              animate={
-                reducedMotion
-                  ? {}
-                  : {
-                      y: [0, -12, 0],
-                      rotate: [item.style.rotate, item.style.rotate + 3, item.style.rotate],
-                    }
-              }
-              transition={{
-                duration: 3 + i * 0.7,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: i * 0.4,
-              }}
-            />
-          ))}
+              onMouseMove={onMove}
+              onMouseLeave={onLeave}
+            >
+              <img
+                src="/assets/food/hero-plate.webp"
+                alt="Plato criollo de Buen Sabor: moro, pollo y tostones"
+                width={640}
+                height={640}
+                fetchPriority="high"
+                className="w-full h-full object-cover rounded-[var(--radius-28)] shadow-[var(--shadow-md)] border border-white/80"
+              />
+
+              {christmasOn && (
+                <div
+                  className="absolute -bottom-3 -left-2 sm:bottom-4 sm:-left-4 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-navy-900 text-center flex flex-col items-center justify-center shadow-[var(--shadow-md)] border-4 border-gold-500"
+                  aria-hidden="true"
+                >
+                  <span className="text-lg">🎄</span>
+                  <span className="font-display text-gold-400 text-xs leading-tight px-2">
+                    Especiales
+                    <br />
+                    Navideños
+                  </span>
+                </div>
+              )}
+
+              <img
+                src={BRAND_LOGO}
+                alt=""
+                className="absolute top-3 right-3 w-14 h-14 object-contain drop-shadow-md"
+                aria-hidden="true"
+              />
+            </motion.div>
+          </div>
         </div>
-      )}
 
-      {/* Text content */}
-      <div className="relative z-10 max-w-2xl mx-auto">
-        <motion.p
-          className="text-gold-400 font-script text-xl mb-2 tracking-wide"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          {christmasOn ? "✨ Menú Navideño Especial ✨" : "Menú Digital"}
-        </motion.p>
-
-        <motion.h1
-          className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-cream-50 leading-tight mb-4"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.35 }}
-        >
-          {BUSINESS.shortName}
-        </motion.h1>
-
-        <motion.p
-          className="text-cream-50/70 text-lg sm:text-xl max-w-md mx-auto mb-8"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-        >
-          Sabor dominicano auténtico en cada plato.
-          {christmasOn && " Esta Navidad, celebra con nosotros."}
-        </motion.p>
-
-        <motion.a
-          href="#especiales-navidenos"
-          className="btn-gold inline-flex"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.65 }}
-        >
-          {christmasOn ? "🎄 Ver Especiales" : "Ver Menú"}
-        </motion.a>
+        <div className="mt-12 sm:mt-14">
+          <TrustBar />
+        </div>
       </div>
     </section>
   );

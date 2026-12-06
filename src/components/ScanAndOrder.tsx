@@ -30,22 +30,22 @@ export function ScanAndOrder() {
     >
       <div className="max-w-2xl mx-auto text-center">
         {/* QR preview */}
-        <div className="inline-flex flex-col items-center gap-6 bg-ink-800/60 border border-ink-700/50 rounded-[var(--radius-sheet)] px-8 py-10 w-full sm:w-auto">
+        <div className="inline-flex flex-col items-center gap-6 bg-white border border-cream-200 shadow-[var(--shadow-card)] rounded-[var(--radius-28)] px-8 py-10 w-full sm:w-auto">
           <div>
             <h2
               id="scan-heading"
-              className="font-display text-3xl font-bold text-cream-50 mb-2"
+              className="font-display text-3xl font-bold text-navy-900 mb-2"
             >
               Pide desde tu mesa
             </h2>
-            <p className="text-cream-50/50 text-sm">
+            <p className="text-ink-muted text-sm">
               Genera un QR por mesa para que tus clientes ordenen al instante.
             </p>
           </div>
 
           {/* Mesa input */}
           <div className="flex items-center gap-3">
-            <label htmlFor="mesa-input" className="text-cream-50/70 text-sm font-medium whitespace-nowrap">
+            <label htmlFor="mesa-input" className="text-ink-muted text-sm font-medium whitespace-nowrap">
               Número de mesa:
             </label>
             <input
@@ -53,17 +53,17 @@ export function ScanAndOrder() {
               type="number"
               inputMode="numeric"
               min={1}
-              max={999}
+              max={99}
               value={mesaInput}
               onChange={handleMesaChange}
-              className="w-20 bg-ink-700 border border-ink-600 rounded-[var(--radius-btn)] px-3 py-2 text-center text-cream-50 text-sm focus:outline-none focus:border-gold-400 transition-colors min-h-11"
+              className="w-20 bg-cream-100 border border-cream-200 rounded-[var(--radius-btn)] px-3 py-2 text-center text-navy-900 text-sm focus:outline-none focus:border-gold-500 transition-colors min-h-11"
               aria-label="Número de mesa"
             />
           </div>
 
           {/* QR code illustration */}
           <div
-            className="w-32 h-32 bg-cream-50/10 border-2 border-dashed border-cream-50/20 rounded-[var(--radius-card)] flex items-center justify-center cursor-pointer hover:border-gold-400/40 transition-colors"
+            className="w-32 h-32 bg-cream-100 border-2 border-dashed border-navy-900/20 rounded-[var(--radius-20)] flex items-center justify-center cursor-pointer hover:border-gold-500 transition-colors"
             onClick={() => setShowQr(true)}
             role="button"
             tabIndex={0}
@@ -87,11 +87,17 @@ export function ScanAndOrder() {
             >
               📱 Ver QR Mesa {mesa}
             </button>
+            <a
+              href={`/qr?mesa=${mesa}`}
+              className="flex-1 min-h-11 inline-flex items-center justify-center rounded-full border border-navy-900 text-navy-900 font-semibold text-sm"
+            >
+              Página imprimible /qr
+            </a>
           </div>
 
-          <p className="text-cream-50/30 text-xs max-w-xs">
+          <p className="text-ink-faint text-xs max-w-xs">
             El código QR lleva a:{" "}
-            <span className="font-mono break-all">{qrUrl}</span>
+            <span className="font-mono break-all text-ink-muted">{qrUrl}</span>
           </p>
         </div>
       </div>

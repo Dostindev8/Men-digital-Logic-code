@@ -11,25 +11,22 @@ export function ContactCTA({ onOpenDemo }: ContactCTAProps) {
   return (
     <section
       aria-labelledby="cta-heading"
-      className="py-16 px-4 bg-gradient-to-b from-transparent to-navy-900/40"
+      className="py-16 px-4"
     >
-      <div className="max-w-2xl mx-auto text-center space-y-6">
-        {/* Bokeh accent */}
+      <div className="max-w-2xl mx-auto text-center space-y-6 rounded-[var(--radius-28)] bg-white border border-cream-200 shadow-[var(--shadow-card)] px-6 py-12">
         <div className="relative">
-          <div className="bokeh bokeh-gold absolute w-64 h-64 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true" />
-
           <span className="relative text-5xl" aria-hidden="true">🍴</span>
         </div>
 
         <div className="space-y-3 relative">
-          <p className="font-script text-gold-400 text-xl">¿Tienes un restaurante?</p>
+          <p className="font-display italic text-gold-600 text-xl">¿Tienes un restaurante?</p>
           <h2
             id="cta-heading"
-            className="font-display text-3xl sm:text-4xl font-bold text-cream-50 leading-tight"
+            className="font-display text-3xl sm:text-4xl font-bold text-navy-900 leading-tight"
           >
             Quiero este menú para mi restaurante
           </h2>
-          <p className="text-cream-50/60 text-base max-w-md mx-auto leading-relaxed">
+          <p className="text-ink-muted text-base max-w-md mx-auto leading-relaxed">
             Ofrece a tus clientes una experiencia digital moderna. Menú navegable,
             pedidos por WhatsApp y diseño personalizado para tu marca.
           </p>

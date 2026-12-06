@@ -1,8 +1,8 @@
 # Menú Digital Navideño — Buen Sabor Restaurante
 
-Demo comercial de **menú digital interactivo** (React + Vite + TypeScript + Tailwind 4) para restaurantes. Incluye intro festiva, hero 3D opcional, carrito, QR de mesa y pedido vía WhatsApp.
+Demo comercial de **menú digital interactivo** (React 19 + Vite 8 + TypeScript + Tailwind 4 + Motion) para restaurantes. Incluye intro con partículas y precarga real, hero light alineado a mockups, carrito, ruta `/qr` imprimible y pedido vía WhatsApp (modo demo).
 
-> Creado por **[Logic Code Spot](https://www.instagram.com/logicodespot/)** (`@logicodespot`).
+> Creado por **[Logic Code Spot](https://www.logicodespot.com/)** · Instagram [`@logicodespot`](https://www.instagram.com/logicodespot/).
 
 ## Demo rápida
 
@@ -11,7 +11,17 @@ npm ci
 npm run dev
 ```
 
-Abre `http://localhost:5173/?mesa=5&intro=0`
+Abre `http://localhost:5173/?mesa=5&intro=0`  
+QR imprimible: `http://localhost:5173/qr?mesa=5`
+
+## Variables de entorno
+
+Copia `.env.example` → `.env` (opcional en local):
+
+| Variable | Descripción |
+|----------|-------------|
+| `VITE_SITE_URL` | URL pública `https://…` (QR imprimible / deep links) |
+| `VITE_WHATSAPP_NUMBER` | Solo dígitos con código de país (default `18494737963`) |
 
 ## Scripts
 
@@ -20,35 +30,30 @@ Abre `http://localhost:5173/?mesa=5&intro=0`
 | `npm run dev` | Servidor de desarrollo |
 | `npm run build` | Typecheck + build de producción |
 | `npm run preview` | Sirve `dist/` |
-| `npm run typecheck` | TypeScript estricto |
+| `npm run typecheck` | TypeScript |
 | `npm run lint` | ESLint |
-| `npm run test` | Vitest (unitarias) |
-| `npm run e2e` | Playwright (humo 375 / 1280) |
-| `npm run split-collage` | Divide el collage 2×2 en 4 PNGs |
-| `npm run assets` | Optimiza WebP + genera `og.png` |
+| `npm run test` | Vitest |
+| `npm run e2e` | Playwright |
+| `npm run assets` | Optimiza WebP + `og.png` |
 
-## Configuración clave (`src/config.ts`)
+## Configuración (`src/config.ts`)
 
 - `DEMO_MODE = true` → WhatsApp envía **solo** el mensaje de oferta (sin productos).
-- `DEMO_WHATSAPP_MESSAGE` → texto editable del demo.
-- `WHATSAPP_NUMBER` / `WHATSAPP_DISPLAY`
-- `TAX_RATE` (0.18), `SERVICE_RATE` (0.10), `PRICES_INCLUDE_TAX`
-- `PROVIDER.instagram` → https://www.instagram.com/logicodespot/
+- `MAX_CART_QTY = 99` · mesa `?mesa=` validada 1–99.
+- Tokens de diseño: navy `#0B1F4B`, gold `#F5B700`, surface `#F7F8FC`.
 
-Para pedidos reales: `DEMO_MODE = false` (el builder de mensaje ya está testeado).
+## Despliegue (Vercel)
 
-## Assets
+1. Conectar el repo GitHub `Dostindev8/Men-digital-Logic-code`.
+2. Framework: Vite · Output: `dist` · Build: `npm run build`.
+3. Env (prod): `VITE_SITE_URL=https://<tu-dominio>` · opcional `VITE_WHATSAPP_NUMBER`.
+4. Headers CSP/HSTS ya en `vercel.json`.
 
-- Logo: `public/assets/brand/logo-buen-sabor.png`
-- Comida collage: `public/assets/food/*.webp`
-- Platos mockup: `public/assets/dishes/*.webp` (placeholders hasta fotos reales)
-- Referencias de diseño: `docs/reference/`
+CLI:
 
-Los precios fuera de pechuga/pasta/hamburguesa/pizza son **demostrativos**.
-
-## Despliegue
-
-Ver `docs/DEPLOY.md` (Vercel · Framework Vite · output `dist` · sin env vars).
+```bash
+npx vercel --prod
+```
 
 ## Licencia
 

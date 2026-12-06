@@ -13,6 +13,7 @@ import { ChatDemoSheet } from "./components/ChatDemoSheet";
 import { CheckoutForm } from "./components/CheckoutForm";
 import { ContactCTA } from "./components/ContactCTA";
 import { Countdown } from "./components/Countdown";
+import { DeliveryBanner } from "./components/DeliveryBanner";
 import { DemoRibbon } from "./components/DemoRibbon";
 import { Footer } from "./components/Footer";
 import { Garland } from "./components/Garland";
@@ -105,7 +106,6 @@ export function App() {
 
         <Hero />
         <Countdown />
-        <HowItWorks />
         <Specials onOpenDetail={setSelectedItem} />
 
         {/* Category navigation bar — hidden during search */}
@@ -118,14 +118,14 @@ export function App() {
           {filteredItems !== null ? (
             /* ── Search results ── */
             <section aria-label={`Resultados de búsqueda para "${debouncedQuery}"`}>
-              <h2 className="font-display text-xl font-bold text-cream-50 mb-5">
+              <h2 className="font-display text-xl font-bold text-navy-900 mb-5">
                 {filteredItems.length > 0
                   ? `${filteredItems.length} resultado${filteredItems.length === 1 ? "" : "s"} para "${debouncedQuery}"`
                   : `Sin resultados para "${debouncedQuery}"`}
               </h2>
 
               {filteredItems.length > 0 ? (
-                <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {filteredItems.map((item) => (
                     <MenuCard
                       key={item.id}
@@ -135,8 +135,9 @@ export function App() {
                   ))}
                 </div>
               ) : (
-                <div className="space-y-4">
-                  <p className="text-cream-50/50 text-sm">
+                <div className="space-y-4 rounded-[var(--radius-20)] bg-white border border-cream-200 p-8 text-center shadow-[var(--shadow-sm)]">
+                  <p className="text-4xl" aria-hidden="true">🍽️</p>
+                  <p className="text-ink-muted text-sm">
                     No encontramos platos… Intenta con &ldquo;pechuga&rdquo;, &ldquo;café&rdquo; o &ldquo;postres&rdquo;.
                   </p>
                   <button
@@ -165,14 +166,19 @@ export function App() {
           )}
         </div>
 
-        {/* Cierre estilo mockup */}
-        <div className="max-w-6xl mx-auto px-4 pb-10">
-          <p className="flex items-center justify-center gap-3 rounded-full bg-gradient-to-b from-gold-400 to-gold-500 text-ink-950 font-script text-2xl min-h-14 shadow-[var(--shadow-gold)] border border-gold-700">
+        <div className="max-w-6xl mx-auto px-4 pb-6">
+          <p className="flex items-center justify-center gap-3 rounded-full bg-gold-500 text-navy-900 font-display text-2xl min-h-14 shadow-[var(--shadow-gold)]">
             <span aria-hidden="true">🍴</span>
             ¡Buen Provecho!
             <span aria-hidden="true">🥄</span>
           </p>
         </div>
+
+        <DeliveryBanner />
+
+        <section id="nosotros" className="max-w-6xl mx-auto px-4 pb-4" aria-label="Cómo funciona">
+          <HowItWorks />
+        </section>
 
         <ScanAndOrder />
         <ContactCTA onOpenDemo={() => setChatDemoOpen(true)} />

@@ -1,8 +1,10 @@
 /**
- * Menú demo Buen Sabor.
- * Los 4 primeros platos fuertes (pechuga, pasta, hamburguesa, pizza) y precios
- * vienen del mockup del cliente. El resto de precios son DEMOSTRATIVOS.
+ * Menú demo Buen Sabor — fuente única tipada.
+ * Precios especiales + platos fuertes del brief/mockup del cliente.
  */
+
+import { DISH_PLACEHOLDER } from "../config";
+import { normalizeSearch } from "../lib/format";
 
 export type Category =
   | "especiales-navidenos"
@@ -43,7 +45,70 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   bebidas: "Bebidas",
 };
 
+export const CATEGORY_ICONS: Record<Category, string> = {
+  "especiales-navidenos": "🎄",
+  "platos-fuertes": "🍽️",
+  picaderas: "🍗",
+  "desayunos-cafe": "☕",
+  postres: "🍰",
+  bebidas: "🥤",
+};
+
 export const MENU_ITEMS: readonly MenuItem[] = [
+  {
+    id: "pernil-horno",
+    name: "Pernil al Horno",
+    description: "Pernil marinado al estilo criollo",
+    price: 480,
+    category: "especiales-navidenos",
+    tags: ["navideno", "popular"],
+    image: "/assets/dishes/pernil-horno.webp",
+  },
+  {
+    id: "pastel-hoja",
+    name: "Pastel en Hoja",
+    description: "Masa criolla rellena, envuelta en hoja",
+    price: 180,
+    category: "especiales-navidenos",
+    tags: ["navideno"],
+    image: "/assets/dishes/pastel-hoja.webp",
+  },
+  {
+    id: "moro-guandules",
+    name: "Moro de Guandules",
+    description: "Arroz con guandules y sazón criolla",
+    price: 150,
+    category: "especiales-navidenos",
+    tags: ["navideno"],
+    image: "/assets/dishes/moro-guandules.webp",
+  },
+  {
+    id: "ensalada-rusa",
+    name: "Ensalada Rusa",
+    description: "Cremosa, fresca y con remolacha",
+    price: 140,
+    category: "especiales-navidenos",
+    tags: ["navideno"],
+    image: DISH_PLACEHOLDER,
+  },
+  {
+    id: "arroz-pollo",
+    name: "Arroz con Pollo",
+    description: "Tradición en cada porción",
+    price: 120,
+    category: "especiales-navidenos",
+    tags: ["navideno"],
+    image: "/assets/dishes/arroz-pollo.webp",
+  },
+  {
+    id: "ponche-crema",
+    name: "Ponche Crema",
+    description: "Bebida festiva",
+    price: 130,
+    category: "especiales-navidenos",
+    tags: ["navideno", "nuevo"],
+    image: "/assets/dishes/ponche-crema.webp",
+  },
   {
     id: "pechuga-plancha",
     name: "Pechuga a la Plancha",
@@ -83,69 +148,6 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     category: "platos-fuertes",
     tags: ["compartir"],
     image: "/assets/dishes/pizza-especial.webp",
-  },
-  {
-    id: "pernil-horno",
-    name: "Pernil al Horno",
-    description:
-      "Pernil marinado al estilo criollo, horneado lento hasta quedar dorado y tierno.",
-    price: 480,
-    category: "especiales-navidenos",
-    tags: ["navideno", "popular"],
-    image: "/assets/food/tamales.webp",
-    focus: "50% 40%",
-  },
-  {
-    id: "pastel-hoja",
-    name: "Pastel en Hoja",
-    description:
-      "Masa criolla rellena, envuelta en hoja de plátano y cocida al vapor.",
-    price: 180,
-    category: "especiales-navidenos",
-    tags: ["navideno"],
-    image: "/assets/food/tamales.webp",
-    focus: "45% 60%",
-  },
-  {
-    id: "moro-guandules",
-    name: "Moro de Guandules",
-    description:
-      "Arroz con guandules y sazón criolla, el acompañante de la Navidad.",
-    price: 150,
-    category: "especiales-navidenos",
-    tags: ["navideno"],
-    image: "/assets/food/tamales.webp",
-    focus: "60% 30%",
-  },
-  {
-    id: "ensalada-rusa",
-    name: "Ensalada Rusa",
-    description:
-      "Cremosa, fresca y con remolacha; clásica de la mesa navideña.",
-    price: 140,
-    category: "especiales-navidenos",
-    tags: ["navideno"],
-  },
-  {
-    id: "arroz-dulce",
-    name: "Arroz con Dulce",
-    description:
-      "Cremoso, con canela y pasas; postre tradicional de temporada.",
-    price: 120,
-    category: "especiales-navidenos",
-    tags: ["navideno", "nuevo"],
-    image: "/assets/food/postres-bebidas.webp",
-    focus: "70% 65%",
-  },
-  {
-    id: "ponche-navideno",
-    name: "Ponche Navideño",
-    description: "Bebida festiva de frutas y especias, servida bien fría.",
-    price: 130,
-    category: "especiales-navidenos",
-    tags: ["navideno", "nuevo"],
-    image: "/assets/food/postres-bebidas.webp",
-    focus: "25% 40%",
   },
   {
     id: "picadera-criolla",
@@ -260,17 +262,22 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
 ];
 
+/** Primeras 6 imágenes del menú para precarga del intro. */
+export const INTRO_PRELOAD_IMAGES: readonly string[] = MENU_ITEMS.slice(0, 6)
+  .map((item) => item.image)
+  .filter((src): src is string => Boolean(src));
+
 export function getMenuItemById(id: string): MenuItem | undefined {
   return MENU_ITEMS.find((item) => item.id === id);
 }
 
 export function filterMenuItems(query: string): MenuItem[] {
-  const q = query.trim().toLowerCase();
+  const q = normalizeSearch(query);
   if (!q) return [...MENU_ITEMS];
-  return MENU_ITEMS.filter(
-    (item) =>
-      item.name.toLowerCase().includes(q) ||
-      item.description.toLowerCase().includes(q) ||
-      CATEGORY_LABELS[item.category].toLowerCase().includes(q),
-  );
+  return MENU_ITEMS.filter((item) => {
+    const haystack = normalizeSearch(
+      `${item.name} ${item.description} ${CATEGORY_LABELS[item.category]}`,
+    );
+    return haystack.includes(q);
+  });
 }
